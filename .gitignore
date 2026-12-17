@@ -7,3 +7,5 @@
 /build/
 /dist/
 /images/*.png.import
+# Orchestrator run state
+tmp/team/
