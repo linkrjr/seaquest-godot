@@ -47,6 +47,9 @@ git check-ignore -q build/web/index.html || fail "build/ is not ignored by git"
 awk '/^name="Web"/{w=1} w&&/^export_path=/{print; exit}' export_presets.cfg | grep -qx 'export_path="build/web/index.html"' \
   || fail "Web preset export_path is not build/web/index.html"
 
+echo "== landing page source"
+bash scripts/check-site.sh
+
 echo "== build site"
 bash -n scripts/build-site.sh
 bash scripts/build-site.sh

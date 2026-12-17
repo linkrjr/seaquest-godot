@@ -2,10 +2,117 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Seaquest</title>
+  <meta name="description" content="A modernized take on Activision's 1983 Atari classic, written in GDScript with the Godot engine. Play it in your browser.">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Seaquest</h1>
-  <p><a href="game/index.html">Play</a></p>
+  <div class="surface" aria-hidden="true"></div>
+
+  <header class="hero">
+    <i class="bub b1" aria-hidden="true"></i>
+    <i class="bub b2" aria-hidden="true"></i>
+    <i class="bub b3" aria-hidden="true"></i>
+    <i class="bub b4" aria-hidden="true"></i>
+    <i class="bub b5" aria-hidden="true"></i>
+    <div class="wrap">
+      <h1>Seaquest</h1>
+      <p class="blurb">A modernized take on Activision's 1983 Atari classic. Steer your submarine through shark-filled water, rescue divers, and surface for air before your oxygen runs out. Written in GDScript with the Godot engine.</p>
+    </div>
+  </header>
+
+  <main class="wrap fsec">
+    <div class="gf" id="frame" data-state="idle">
+      <canvas id="canvas" tabindex="-1" aria-label="Seaquest game"></canvas>
+      <img class="poster" src="images/screenshot.png" alt="" width="1268" height="716">
+      <div class="scrim"></div>
+
+      <div class="ov ov-idle">
+        <button class="play" id="play" type="button">Play</button>
+      </div>
+
+      <div class="ov ov-loading">
+        <div class="ld">
+          <div class="ld-row"><span class="ld-label" id="ld-label">Loading</span><span class="ld-pct" id="ld-pct">0%</span></div>
+          <div class="bar" id="bar" role="progressbar" aria-label="Game download" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="fill" id="fill"></div>
+            <div class="chunk" id="chunk"></div>
+          </div>
+          <div class="ld-sub" id="ld-sub">Downloading game files</div>
+        </div>
+      </div>
+
+      <div class="ov ov-error" role="alert">
+        <div class="ico" aria-hidden="true">!</div>
+        <div class="eh">Couldn't load the game</div>
+        <p class="ep" id="err-text"></p>
+        <div class="acts">
+          <button class="btn" id="retry" type="button">Try again</button>
+          <a class="lnk" href="https://github.com/linkrjr/seaquest-godot/releases/latest" rel="noopener">Download for Windows &amp; macOS</a>
+        </div>
+        <div class="det" id="err-detail"></div>
+      </div>
+
+      <noscript>
+        <div class="ov ov-static">
+          <div class="ico" aria-hidden="true">!</div>
+          <div class="eh">JavaScript is turned off</div>
+          <p class="ep">The game needs JavaScript to run. Turn it on and reload, or play the desktop version.</p>
+          <div class="acts"><a class="lnk" href="https://github.com/linkrjr/seaquest-godot/releases/latest" rel="noopener">Download for Windows &amp; macOS</a></div>
+        </div>
+      </noscript>
+    </div>
+    <div class="sr-only" id="live" aria-live="polite"></div>
+
+    <div class="notice">
+      <svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><rect x="1" y="3" width="38" height="22" fill="#ffd23f"/><g fill="#232346"><rect x="5" y="7" width="4" height="4"/><rect x="12" y="7" width="4" height="4"/><rect x="19" y="7" width="4" height="4"/><rect x="26" y="7" width="4" height="4"/><rect x="5" y="13" width="4" height="4"/><rect x="12" y="13" width="4" height="4"/><rect x="19" y="13" width="4" height="4"/><rect x="26" y="13" width="4" height="4"/><rect x="10" y="19" width="20" height="3"/></g></svg>
+      <span>Best played with a keyboard</span>
+    </div>
+
+    <section class="sec" aria-labelledby="h-controls">
+      <h2 id="h-controls">Controls</h2>
+      <div class="panel" aria-hidden="true">
+        <div>
+          <div class="grp-l">Move</div>
+          <div class="keys">
+            <div class="dpad"><kbd class="key arr up"></kbd><kbd class="key arr left"></kbd><kbd class="key arr down"></kbd><kbd class="key arr right"></kbd></div>
+            <span class="or">OR</span>
+            <div class="dpad"><kbd class="key w">W</kbd><kbd class="key a">A</kbd><kbd class="key s">S</kbd><kbd class="key d">D</kbd></div>
+          </div>
+        </div>
+        <div>
+          <div class="grp-l">Fire</div>
+          <div class="keys"><kbd class="key space">Space</kbd></div>
+        </div>
+      </div>
+      <p class="ctl-sent">Arrow keys or W/A/S/D to move, Space to fire.</p>
+    </section>
+
+    <section class="sec" aria-labelledby="h-links">
+      <h2 id="h-links">Download &amp; source</h2>
+      <div class="links">
+        <a class="lbtn p" href="https://github.com/linkrjr/seaquest-godot/releases/latest" rel="noopener"><span class="t">Download for Windows &amp; macOS</span><span class="u">Latest release on GitHub</span></a>
+        <a class="lbtn s" href="https://github.com/linkrjr/seaquest-godot" rel="noopener"><span class="t">Source code</span><span class="u">github.com/linkrjr/seaquest-godot</span></a>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="h-shots">
+      <h2 id="h-shots">Screenshots</h2>
+      <div class="gal">
+        <figure class="tile"><div class="ph"><img src="images/screenshot.png" alt="Gameplay" width="1268" height="716" loading="lazy"></div><figcaption class="cap">Gameplay</figcaption></figure>
+        <figure class="tile"><div class="ph"><img src="images/screen2.png" alt="Original Atari gameplay" width="518" height="290" loading="lazy"></div><figcaption class="cap">Original Atari gameplay</figcaption></figure>
+        <figure class="tile"><div class="ph"><img src="images/screen1.png" alt="Original box art" width="491" height="687" loading="lazy"></div><figcaption class="cap">Original box art</figcaption></figure>
+        <figure class="tile"><div class="ph"><img src="images/screen3.png" alt="Atari console and joystick" width="516" height="231" loading="lazy"></div><figcaption class="cap">Atari console and joystick</figcaption></figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap"><p>This project is only meant as study material.<br>Made with Godot.</p></div>
+  </footer>
+
+  <script src="main.js"></script>
 </body>
 </html>
