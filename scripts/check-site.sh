@@ -14,6 +14,10 @@ for f in "$HTML" "$CSS" "$JS" site/fonts/font_1.ttf site/fonts/font_2.ttf; do
   [ -s "$f" ] || fail "$f missing"
 done
 
+# Keep Godot from importing/exporting the site (it lives inside the project folder).
+[ -e site/.gdignore ] || fail "site/.gdignore missing"
+[ -z "$(ls site/fonts/*.import 2>/dev/null)" ] || fail "site/fonts has Godot .import files"
+
 # AC6 title and blurb
 has '<h1>Seaquest</h1>' "$HTML"
 has 'class="blurb"' "$HTML"
